@@ -32,3 +32,9 @@ trusted domain; arbitrary script execution and forwarding app secrets are unsupp
 Initial signed revisions use the existing native scanners. Recipe strategies and fallbacks can
 be enabled without a new IPA once tested for the provider. Application features and unsupported
 operations still require a new build.
+
+### Smart download policy (optional, signed per provider)
+
+`workflow.smartPolicy` controls maximum foreground concurrency (1–4), minimum watch interval (15–1440 minutes), free-space reserve (64–4096 MB), retry cooldown (10–600 seconds), listing-size verification, maximum watch entries (1–100 per provider), and minimum age for managed temporary cleanup (6–168 hours). The native app bounds every value, falls back to safe defaults, and never accepts remote instructions to enable automation, send personal data, delete completed files or execute code. Watchlists, local filters, hashes, scheduling and pairing sessions remain on-device. Older app versions ignore the optional field.
+
+Generic JSON listings may optionally specify a `sha256` key path (array of field names) for a provider-supplied 64-character hexadecimal SHA-256. New clients verify that checksum before committing files and use it to detect same-size changes; absent a provider checksum, a computed local fingerprint only identifies identical saved content.

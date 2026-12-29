@@ -1,7 +1,7 @@
 {
   "koofr": {
     "provider": "koofr",
-    "revision": 2,
+    "revision": 3,
     "engine": 1,
     "koofr": {
       "bundlePath": "/api/v2/public/links/{id}/bundle",
@@ -35,12 +35,21 @@
       ],
       "listings": [],
       "resolutions": [],
-      "nativeDownloadFallback": true
+      "nativeDownloadFallback": true,
+      "smartPolicy": {
+        "maxParallel": 1,
+        "watchMinimumMinutes": 30,
+        "storageReserveMB": 256,
+        "retryCooldownSeconds": 30,
+        "verifySize": false,
+        "maxWatchEntries": 50,
+        "temporaryRetentionHours": 24
+      }
     }
   },
   "gofile": {
     "provider": "gofile",
-    "revision": 2,
+    "revision": 3,
     "engine": 1,
     "gofile": {
       "shareHosts": [
@@ -86,12 +95,21 @@
       ],
       "listings": [],
       "resolutions": [],
-      "nativeDownloadFallback": true
+      "nativeDownloadFallback": true,
+      "smartPolicy": {
+        "maxParallel": 1,
+        "watchMinimumMinutes": 30,
+        "storageReserveMB": 256,
+        "retryCooldownSeconds": 30,
+        "verifySize": false,
+        "maxWatchEntries": 50,
+        "temporaryRetentionHours": 24
+      }
     }
   },
   "filester": {
     "provider": "filester",
-    "revision": 2,
+    "revision": 3,
     "engine": 1,
     "filester": {
       "shareHosts": [
@@ -121,12 +139,21 @@
       ],
       "listings": [],
       "resolutions": [],
-      "nativeDownloadFallback": true
+      "nativeDownloadFallback": true,
+      "smartPolicy": {
+        "maxParallel": 2,
+        "watchMinimumMinutes": 30,
+        "storageReserveMB": 256,
+        "retryCooldownSeconds": 30,
+        "verifySize": true,
+        "maxWatchEntries": 50,
+        "temporaryRetentionHours": 24
+      }
     }
   },
   "imagepond": {
     "provider": "imagepond",
-    "revision": 2,
+    "revision": 3,
     "engine": 1,
     "imagepond": {
       "shareHosts": [
@@ -145,7 +172,16 @@
       ],
       "listings": [],
       "resolutions": [],
-      "nativeDownloadFallback": true
+      "nativeDownloadFallback": true,
+      "smartPolicy": {
+        "maxParallel": 2,
+        "watchMinimumMinutes": 30,
+        "storageReserveMB": 256,
+        "retryCooldownSeconds": 30,
+        "verifySize": false,
+        "maxWatchEntries": 50,
+        "temporaryRetentionHours": 24
+      }
     }
   },
   "downloads": {

@@ -25,6 +25,7 @@ function workflow(w,n){
   if(n==='filester') assert(!w.resolutions.length&&w.nativeDownloadFallback);
   for(const l of w.listings){
     endpoint(l.endpoint,domains[n]);
+    if(l.sha256!==undefined)assert(keys(l.sha256),'sha256 path');
     if(l.download){endpoint(l.download,domains[n]);assert(l.download.method==='GET'&&!Object.keys(l.download.headers).length);}
     for(const k of ['entries','name','identifier','size','type','archiveName','downloadURL','totalPages','nextCursor','children','expectedCount','folderValues','fileValues'])assert(keys(l[k]),k);
     assert(l.name.length&&l.type.length&&l.fileValues.length&&l.folderValues.every(v=>!l.fileValues.includes(v)));
@@ -35,6 +36,10 @@ function workflow(w,n){
     if(l.traversal==='embedded')assert(l.children.length);
     if(l.traversal==='identifier')assert(l.identifier.length);
     if(l.format==='html')assert(key(l.fileClass)&&(!l.folderClass||key(l.folderClass))&&l.traversal!=='embedded');
+  }
+  if(w.smartPolicy) {
+    const p=w.smartPolicy;
+    assert(Object.keys(p).length===7&&integer(p.maxParallel,1,4)&&integer(p.watchMinimumMinutes,15,1440)&&integer(p.storageReserveMB,64,4096)&&integer(p.retryCooldownSeconds,10,600)&&typeof p.verifySize==='boolean'&&integer(p.maxWatchEntries,1,100)&&integer(p.temporaryRetentionHours,6,168),'smart policy');
   }
   if(w.downloadPolicy) { const p=w.downloadPolicy; assert(integer(p.attempts,1,10)&&integer(p.timeoutSeconds,15,600)&&integer(p.retryDelaySeconds,1,30)); }
   for(const r of w.resolutions){endpoint(r.endpoint,domains[n]);assert(keys(r.result)&&r.result.length);if(r.steps){assert(Array.isArray(r.steps)&&r.steps.length<=3);for(const step of r.steps){endpoint(step.endpoint,domains[n]);assert(keys(step.capture)&&step.capture.length&&['file','cursor'].includes(step.variable));}}}
