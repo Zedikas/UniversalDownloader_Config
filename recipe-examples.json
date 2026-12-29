@@ -1,0 +1,75 @@
+{
+  "koofr": {
+    "strategies": [
+      "listing",
+      "native"
+    ],
+    "listings": [
+      {
+        "endpoint": {
+          "host": "app.koofr.net",
+          "path": "/api/v2/public/links/{root}/bundle",
+          "query": {
+            "path": "{path}"
+          },
+          "method": "GET",
+          "body": {},
+          "headers": {}
+        },
+        "format": "json",
+        "entries": [
+          "files"
+        ],
+        "name": [
+          "name"
+        ],
+        "identifier": [
+          "id"
+        ],
+        "size": [
+          "size"
+        ],
+        "type": [
+          "type"
+        ],
+        "folderValues": [
+          "folder",
+          "directory",
+          "dir"
+        ],
+        "fileValues": [
+          "file",
+          "regular"
+        ],
+        "archiveName": [
+          "name"
+        ],
+        "downloadURL": [
+          "url"
+        ],
+        "pagination": "single",
+        "totalPages": [],
+        "nextCursor": [],
+        "firstPage": 1,
+        "maxPages": 100,
+        "maxFolders": 2000,
+        "traversal": "path",
+        "children": [],
+        "download": {
+          "host": "app.koofr.net",
+          "path": "/content/links/{root}/files/get/{name}",
+          "query": {
+            "path": "{path}",
+            "force": ""
+          },
+          "method": "GET",
+          "body": {},
+          "headers": {}
+        },
+        "expectedCount": []
+      }
+    ],
+    "resolutions": [],
+    "nativeDownloadFallback": true
+  }
+}

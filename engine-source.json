@@ -1,0 +1,161 @@
+{
+  "koofr": {
+    "provider": "koofr",
+    "revision": 2,
+    "engine": 1,
+    "koofr": {
+      "bundlePath": "/api/v2/public/links/{id}/bundle",
+      "downloadPath": "/content/links/{id}/files/get/{name}",
+      "childKeys": [
+        "files",
+        "children",
+        "items",
+        "entries",
+        "contents"
+      ],
+      "nameKeys": [
+        "name",
+        "filename",
+        "fileName"
+      ],
+      "archiveNameKeys": [
+        "folderName",
+        "rootName",
+        "fileName",
+        "filename",
+        "name",
+        "displayName",
+        "title",
+        "linkName"
+      ]
+    },
+    "workflow": {
+      "strategies": [
+        "native"
+      ],
+      "listings": [],
+      "resolutions": [],
+      "nativeDownloadFallback": true
+    }
+  },
+  "gofile": {
+    "provider": "gofile",
+    "revision": 2,
+    "engine": 1,
+    "gofile": {
+      "shareHosts": [
+        "gofile.io",
+        "www.gofile.io"
+      ],
+      "contentsPrefix": "/contents/",
+      "pageParameter": "page",
+      "pageSizeParameter": "pageSize",
+      "childKeys": [
+        "children",
+        "contents",
+        "items",
+        "files"
+      ],
+      "nameKeys": [
+        "name",
+        "filename",
+        "fileName"
+      ],
+      "archiveNameKeys": [
+        "name",
+        "folderName",
+        "fileName",
+        "filename"
+      ],
+      "downloadKeys": [
+        "directLink",
+        "downloadUrl",
+        "downloadURL",
+        "url",
+        "link"
+      ],
+      "maxPages": 1000,
+      "attempts": 5,
+      "fastAttempts": 3,
+      "firstDelayMS": 1200,
+      "retryDelayMS": 3000
+    },
+    "workflow": {
+      "strategies": [
+        "native"
+      ],
+      "listings": [],
+      "resolutions": [],
+      "nativeDownloadFallback": true
+    }
+  },
+  "filester": {
+    "provider": "filester",
+    "revision": 2,
+    "engine": 1,
+    "filester": {
+      "shareHosts": [
+        "filester.me",
+        "www.filester.me"
+      ],
+      "pageParameter": "page",
+      "fileClass": "file-item",
+      "folderClass": "subfolder-item",
+      "folderNameClass": "subfolder-name",
+      "nameAttribute": "data-name",
+      "sizeAttribute": "data-size",
+      "pageLinkClass": "page-link",
+      "pageInfoClass": "page-info",
+      "loadAllID": "loadAllPagesBtn",
+      "totalPagesAttribute": "data-total",
+      "countID": "fileCountDisplay",
+      "headingTag": "h1",
+      "tokenPath": "/v2/api/public/download",
+      "tokenSlugKey": "file_slug",
+      "cdnPath": "/v2",
+      "maxPages": 1000
+    },
+    "workflow": {
+      "strategies": [
+        "native"
+      ],
+      "listings": [],
+      "resolutions": [],
+      "nativeDownloadFallback": true
+    }
+  },
+  "imagepond": {
+    "provider": "imagepond",
+    "revision": 2,
+    "engine": 1,
+    "imagepond": {
+      "shareHosts": [
+        "imagepond.net",
+        "www.imagepond.net"
+      ],
+      "pageParameter": "page",
+      "mediaPrefix": "/media/",
+      "maxPages": 80,
+      "scanDelayMS": 1600,
+      "emptyPageLimit": 2
+    },
+    "workflow": {
+      "strategies": [
+        "native"
+      ],
+      "listings": [],
+      "resolutions": [],
+      "nativeDownloadFallback": true
+    }
+  },
+  "downloads": {
+    "provider": "downloads",
+    "revision": 2,
+    "engine": 1,
+    "downloads": {
+      "attempts": 6,
+      "timeoutSeconds": 90,
+      "retryDelaySeconds": 2
+    }
+  }
+}
