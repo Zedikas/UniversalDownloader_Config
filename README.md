@@ -42,3 +42,7 @@ Generic JSON listings may optionally specify a `sha256` key path (array of field
 ## TeraBox
 
 Change the terabox entry in engine-source.json and increase its revision. The publisher validates path prefixes, query names, metadata aliases, paging bounds, fallback and transfer policy. Disable enabled to suspend the provider or browserFallback to disallow Browserless. Origins, credential handling and browser code are compiled into the clients. Never add access tokens, share keys, cookies or real share URLs to this repository. Existing clients ignore the new envelope.
+
+### Browser session policy (TeraBox revision 3)
+
+Browser is the on-device default. Users may choose Public or OpenAPI instead. browserSession.enabled can suspend browser use without changing a user's choice. landingPath is limited to /, /login, /main or /wap/login on the compiled TeraBox website. loginTimeoutSeconds (15–180) controls page load, requestTimeoutSeconds (10–120) controls listing requests, and linkTTLSeconds (0–1800) controls temporary link reuse. sendToDownloadHost can disable session use for file requests. webParameters permits only web, channel, clienttype, by and order. The feed cannot select a credential origin, activate an account, read a session or supply JavaScript. browserFallback refers to external Browserless in Public mode only on session-aware builds.

@@ -196,7 +196,7 @@
   },
   "terabox": {
     "provider": "terabox",
-    "revision": 2,
+    "revision": 3,
     "engine": 1,
     "terabox": {
       "enabled": true,
@@ -264,7 +264,20 @@
         "uk",
         "share_uk",
         "suk"
-      ]
+      ],
+      "browserSession": {
+        "enabled": true,
+        "landingPath": "/",
+        "loginTimeoutSeconds": 90,
+        "requestTimeoutSeconds": 45,
+        "linkTTLSeconds": 300,
+        "sendToDownloadHost": true,
+        "webParameters": {
+          "web": "1",
+          "channel": "0",
+          "clienttype": "0"
+        }
+      }
     },
     "workflow": {
       "strategies": [

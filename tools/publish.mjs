@@ -58,7 +58,15 @@ function native(n,r){
     }
     assert(/^\/share\/[a-zA-Z0-9_-]+$/.test(r.listPath));
     for(const path of [r.apiListPath,r.downloadPath])assert(/^\/openapi\/share\/[a-zA-Z0-9_-]+$/.test(path));
-    assert(Object.keys(r).length===26);
+    const b=r.browserSession;
+    assert(Object.keys(r).length===27 && b && Object.keys(b).length===7);
+    assert(typeof b.enabled==='boolean' && typeof b.sendToDownloadHost==='boolean');
+    assert(['/','/login','/main','/wap/login'].includes(b.landingPath));
+    assert(integer(b.loginTimeoutSeconds,15,180) && integer(b.requestTimeoutSeconds,10,120) && integer(b.linkTTLSeconds,0,1800));
+    assert(b.webParameters && !Array.isArray(b.webParameters) && typeof b.webParameters==='object');
+    for(const [k,v] of Object.entries(b.webParameters)){
+      assert(['web','channel','clienttype','by','order'].includes(k) && key(v));
+    }
     assert.deepEqual(source.terabox.workflow.strategies,['native']);
     assert(!source.terabox.workflow.resolutions.length&&!source.terabox.workflow.listings.length&&source.terabox.workflow.nativeDownloadFallback);
     return;
