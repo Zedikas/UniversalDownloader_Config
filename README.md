@@ -38,3 +38,7 @@ operations still require a new build.
 `workflow.smartPolicy` controls maximum foreground concurrency (1–4), minimum watch interval (15–1440 minutes), free-space reserve (64–4096 MB), retry cooldown (10–600 seconds), listing-size verification, maximum watch entries (1–100 per provider), and minimum age for managed temporary cleanup (6–168 hours). The native app bounds every value, falls back to safe defaults, and never accepts remote instructions to enable automation, send personal data, delete completed files or execute code. Watchlists, local filters, hashes, scheduling and pairing sessions remain on-device. Older app versions ignore the optional field.
 
 Generic JSON listings may optionally specify a `sha256` key path (array of field names) for a provider-supplied 64-character hexadecimal SHA-256. New clients verify that checksum before committing files and use it to detect same-size changes; absent a provider checksum, a computed local fingerprint only identifies identical saved content.
+
+## TeraBox
+
+Change the terabox entry in engine-source.json and increase its revision. The publisher validates path prefixes, query names, metadata aliases, paging bounds, fallback and transfer policy. Disable enabled to suspend the provider or browserFallback to disallow Browserless. Origins, credential handling and browser code are compiled into the clients. Never add access tokens, share keys, cookies or real share URLs to this repository. Existing clients ignore the new envelope.

@@ -193,5 +193,100 @@
       "timeoutSeconds": 90,
       "retryDelaySeconds": 2
     }
+  },
+  "terabox": {
+    "provider": "terabox",
+    "revision": 2,
+    "engine": 1,
+    "terabox": {
+      "enabled": true,
+      "browserFallback": true,
+      "listPath": "/share/list",
+      "apiListPath": "/openapi/share/list",
+      "downloadPath": "/openapi/share/download",
+      "pageParameter": "page",
+      "pageSizeParameter": "num",
+      "idParameter": "shorturl",
+      "dirParameter": "dir",
+      "tokenParameter": "access_tokens",
+      "appID": "250528",
+      "pageSize": 20,
+      "maxPages": 2000,
+      "maxFolders": 1000,
+      "scanDelayMS": 100,
+      "childKeys": [
+        "list",
+        "items",
+        "files"
+      ],
+      "nameKeys": [
+        "server_filename",
+        "filename",
+        "name"
+      ],
+      "idKeys": [
+        "fs_id",
+        "fid",
+        "id"
+      ],
+      "sizeKeys": [
+        "size",
+        "bytes"
+      ],
+      "folderKeys": [
+        "isdir",
+        "is_dir",
+        "isFolder"
+      ],
+      "pathKeys": [
+        "path",
+        "full_path"
+      ],
+      "downloadKeys": [
+        "dlink",
+        "download_url",
+        "downloadUrl"
+      ],
+      "moreKeys": [
+        "has_more",
+        "hasMore"
+      ],
+      "archiveNameKeys": [
+        "share_title",
+        "title",
+        "name"
+      ],
+      "shareKeys": [
+        "shareid",
+        "share_id"
+      ],
+      "ownerKeys": [
+        "uk",
+        "share_uk",
+        "suk"
+      ]
+    },
+    "workflow": {
+      "strategies": [
+        "native"
+      ],
+      "listings": [],
+      "resolutions": [],
+      "nativeDownloadFallback": true,
+      "smartPolicy": {
+        "maxParallel": 1,
+        "watchMinimumMinutes": 30,
+        "storageReserveMB": 256,
+        "retryCooldownSeconds": 30,
+        "verifySize": true,
+        "maxWatchEntries": 50,
+        "temporaryRetentionHours": 24
+      },
+      "downloadPolicy": {
+        "attempts": 3,
+        "timeoutSeconds": 120,
+        "retryDelaySeconds": 3
+      }
+    }
   }
 }

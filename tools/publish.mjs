@@ -1,8 +1,8 @@
 import fs from 'node:fs';
 import { createPrivateKey, createPublicKey, sign, verify } from 'node:crypto';
 import assert from 'node:assert/strict';
-const names = ['koofr','gofile','filester','imagepond','downloads'];
-const domains = {koofr:'koofr.net',gofile:'gofile.io',filester:'filester.me',imagepond:'imagepond.net'};
+const names = ['koofr','gofile','filester','imagepond','downloads','terabox'];
+const domains = {terabox:'terabox.com',koofr:'koofr.net',gofile:'gofile.io',filester:'filester.me',imagepond:'imagepond.net'};
 const anchor = Buffer.from('CCTs6CZ0BOpv5/UW+gy/rSnsafP49lb8wJ2QwhvEkRc=','base64');
 const pub = createPublicKey({key:Buffer.concat([Buffer.from('302a300506032b6570032100','hex'),anchor]),format:'der',type:'spki'});
 const source = JSON.parse(fs.readFileSync('engine-source.json'));
@@ -47,6 +47,22 @@ function workflow(w,n){
 // Validate every required native rule against the schema shipped at bootstrap.
 const defaults=JSON.parse(fs.readFileSync('providers.json'));
 function native(n,r){
+  if(n==='terabox'){
+    assert(typeof r.enabled==='boolean'&&typeof r.browserFallback==='boolean');
+    assert(integer(r.pageSize,1,100)&&integer(r.maxPages,1,5000)&&integer(r.maxFolders,1,2000)&&integer(r.scanDelayMS,0,5000));
+    assert(/^\d{1,12}$/.test(r.appID));
+    const params=['pageParameter','pageSizeParameter','idParameter','dirParameter','tokenParameter'].map(k=>r[k]);
+    assert(params.every(key)&&new Set(params).size===params.length);
+    for(const k of ['child','name','id','size','folder','path','download','more','archiveName','share','owner']){
+      const a=r[k+'Keys'];assert(keys(a)&&a.length&&new Set(a).size===a.length,k);
+    }
+    assert(/^\/share\/[a-zA-Z0-9_-]+$/.test(r.listPath));
+    for(const path of [r.apiListPath,r.downloadPath])assert(/^\/openapi\/share\/[a-zA-Z0-9_-]+$/.test(path));
+    assert(Object.keys(r).length===26);
+    assert.deepEqual(source.terabox.workflow.strategies,['native']);
+    assert(!source.terabox.workflow.resolutions.length&&!source.terabox.workflow.listings.length&&source.terabox.workflow.nativeDownloadFallback);
+    return;
+  }
   const base=defaults[n]; const optional=n==='filester'?['tokenFileKey','tokenValueKey','tokenServerKey','tokenSuccessKey','tokenNameKey','tokenQueryKey','downloadQueryKey','nameQueryKey']:n==='gofile'?['metadataKeys','totalPageKeys','totalCountKeys','currentPageKeys','pageSizeKeys','accountTokenKeys','cookieTokenName']:[];
   assert(r&&Object.keys(base).every(k=>Object.hasOwn(r,k))&&Object.keys(r).every(k=>Object.hasOwn(base,k)||optional.includes(k)));
   for(const [k,v] of Object.entries(r)){
